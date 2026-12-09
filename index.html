@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8fc"><title>Cohort Atlas · Student analytics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23634ce6'/%3E%3Cpath d='m8 15 12-6 12 6-12 6zM8 21l12 6 12-6M8 27l12 6 12-6' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="chart.js"></script><script defer src="pdf.js"></script><script defer src="app.js"></script>
+</head><body>
+<header class="top"><div class="frame top-inner">
+<a href="#overview" class="brand" aria-label="Cohort Atlas home"><span class="brand-mark"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="m4 12 13-7 13 7-13 7z" fill="#fff"/><path d="m4 17 13 7 13-7M4 22l13 7 13-7" fill="none" stroke="white" stroke-width="2.6" stroke-linejoin="round"/></svg></span>Cohort<span class="brand-soft">Atlas</span></a>
+<nav aria-label="Workspace"><a href="#overview" data-nav="overview"><i data-i="grid"></i>Overview</a><a href="#directory" data-nav="directory"><i data-i="users"></i>Directory</a><a href="#duplicates" data-nav="duplicates"><i data-i="copy"></i>Duplicates</a><a href="#exports" data-nav="exports"><i data-i="file"></i>Exports</a></nav>
+<span class="workspace-mark"><i data-i="cap"></i>Academic workspace</span>
+</div></header>
+<main class="frame">
+<section class="page-intro"><div><div class="crumb"><i data-i="layers"></i> Workspace <span>/</span> <b id="crumb">Overview</b></div><h1 id="page-title">Student overview</h1><p id="page-desc">Explore form responses and build student lists.</p></div>
+<div class="actions"><button class="btn" id="import-btn"><i data-i="upload"></i>Import data</button><button class="btn purple" id="export-btn"><i data-i="download"></i>Export PDF</button></div></section>
+<div class="undo-bar" id="undo-bar" hidden><span id="undo-message" role="status"></span><button class="btn small" id="undo-delete">Undo deletion</button></div>
+<div id="overview-panels" class="panels">
+<section class="landscape"><div class="landscape-head"><div><h2>Cohort landscape</h2><p id="chart-caption">Student distribution by department</p></div><button id="chart-mode" class="mode" title="Switch chart view"><i data-i="cube"></i><span>3D view</span></button></div>
+<div class="plot" id="plot-wrap"><canvas id="plot" tabindex="0" aria-label="Student distribution chart. Use left and right arrows to rotate. Use the directory filters to select a group."></canvas><div id="plot-tooltip" hidden></div><div class="sr" id="chart-text"></div></div>
+<div class="landscape-foot"><div class="segments" aria-label="Group chart by"><button data-group="department" aria-pressed="true">Department</button><button data-group="year" aria-pressed="false">Year</button><button data-group="section" aria-pressed="false">Section</button></div><span id="orbit-hint"><i data-i="orbit"></i>Drag to rotate</span></div></section>
+<section class="card summary"><div class="card-title"><h2>Dataset summary</h2><span class="summary-glyph"><i data-i="activity"></i></span></div><p class="muted">Across all imported responses</p><div id="metrics" class="metrics"></div><div class="source"><div><i data-i="database"></i><span id="source-name"></span></div><button id="settings-btn" class="icon-btn" title="Dataset settings" aria-label="Dataset settings"><i data-i="settings"></i></button></div></section>
+</div>
+<section class="card directory" id="directory-panel"><div class="directory-head"><div class="title-inline"><h2>Student directory</h2><span class="count" id="directory-count"></span></div><button class="plain" id="reset-btn"><i data-i="reset"></i>Reset filters</button></div>
+<div class="filters"><label class="search"><i data-i="search"></i><input type="search" id="search" placeholder="Search name or roll number" aria-label="Search name or roll number"></label>
+<label class="select-wrap"><i data-i="building"></i><select aria-label="Filter department" id="filter-department"></select></label><label class="select-wrap"><i data-i="calendar"></i><select aria-label="Filter academic year" id="filter-year"></select></label><label class="select-wrap"><i data-i="layers"></i><select aria-label="Filter section" id="filter-section"></select></label>
+<button id="sort-btn" class="btn small"><i data-i="sort"></i>Sort</button></div>
+<div class="table-wrap"><table><thead><tr id="table-head"></tr></thead><tbody id="table-body"></tbody></table></div><div class="paging"><span id="range"></span><div><label>Rows <select id="page-size" aria-label="Rows per page"><option>10</option><option>25</option><option>50</option></select></label><button id="prev" class="icon-btn" aria-label="Previous page"><i data-i="left"></i></button><span id="page-num"></span><button id="next" class="icon-btn" aria-label="Next page"><i data-i="right"></i></button></div></div>
+</section>
+<section id="dup-panel" class="card exports" hidden>
+<div class="review-tools"><div><h2>Matching submissions</h2><p class="muted" id="dup-count"></p></div>
+<label class="field">Sort groups<select id="dup-sort"><option value="roll">Roll number</option><option value="count">Most submissions</option><option value="recent">Last appearance in file</option></select></label>
+<label class="field">Submission order<select id="dup-order"><option value="first">Earlier in file first</option><option value="last">Later in file first</option></select></label></div>
+<p class="muted">Entry numbers follow the order in your imported file. Compare the details before deleting an entry.</p><div id="dup-list"></div></section>
+<section class="card exports" id="exports-panel" hidden><div class="card-title"><h2>Export history</h2><i data-i="file"></i></div><p class="muted">PDF lists created during this session.</p><div id="history"></div></section>
+<footer><span><i data-i="layers"></i>Cohort Atlas</span><span><i data-i="shield"></i>Files are processed in your browser</span></footer>
+</main>
+<dialog id="modal"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="icon-btn" id="close-modal" aria-label="Close dialog"><i data-i="x"></i></button></div><div id="dialog-body"></div></dialog>
+<div id="notice" role="status" hidden></div>
+</body></html>
